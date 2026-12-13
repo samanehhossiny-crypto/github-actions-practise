@@ -1,10 +1,28 @@
-name: My First Workflow
-run-name: ${{ github.actor }} is learning GitHub Actions
-on: [push]
+name: Run Python Project
+on:
+  push:
+    branches: [ "main" ]
+
 jobs:
-  check-version:
+  run:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Print a greeting
-        run: echo "Hello from GitHub Actions!"
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+        
+      - name: Run main script
+        run: python main.py
+        
+      - name: Upload output artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: output
+          path: output/
